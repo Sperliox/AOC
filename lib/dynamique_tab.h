@@ -1,0 +1,30 @@
+#ifndef DYNAMIQUE_TAB_H
+#define DYNAMIQUE_TAB_H
+
+#include <stddef.h>
+#include "type.h"
+
+typedef struct {
+    void** data;
+    unsigned long long size;
+    unsigned long long capacity;
+    TypeDonnee type;
+} DynamicArray;
+
+//Cree un tableau dynamique de capacité capacity
+DynamicArray* dynamic_array_create(unsigned long long capacity, TypeDonnee type);
+
+//Libere le tableau dynamique
+void dynamic_array_destroy(DynamicArray* array);
+
+//Ajoute un eleement a la fin du tableau
+void dynamic_array_push(DynamicArray* array, void* lement);
+
+//Affiche le tableau
+void dynamic_array_print(DynamicArray* array);
+
+//Tri le tableau
+void dynamic_array_sort(DynamicArray* array);
+
+
+#endif
