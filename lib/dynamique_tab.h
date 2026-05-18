@@ -18,7 +18,7 @@ DynamicArray* dynamic_array_create(unsigned long long capacity, TypeDonnee type)
 void dynamic_array_destroy(DynamicArray* array);
 
 //Ajoute un eleement a la fin du tableau
-void dynamic_array_push(DynamicArray* array, void* lement);
+void dynamic_array_push(DynamicArray* array, void* element);
 
 //Affiche le tableau
 void dynamic_array_print(DynamicArray* array);

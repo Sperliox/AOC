@@ -2,19 +2,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
+#include <stdint.h>  
 #include "ldc.h"
 #include "type.h"
 
-void ldc_insere_fin(struct ldc** pl, void *data){
+void ldc_insere_fin(struct ldc** pl, void *data) {
     struct ldc* new_maill = malloc(sizeof(struct ldc));
     new_maill->data = data;
-    if(*pl==NULL) {
+    if (*pl == NULL) {
         new_maill->prev = new_maill;
         new_maill->suiv = new_maill;
         *pl = new_maill;
-    }
-    else {
+    } else {
         new_maill->suiv = *pl;
         new_maill->prev = (*pl)->prev;
         (*pl)->prev->suiv = new_maill;
@@ -38,23 +37,32 @@ void ldc_affiche(struct ldc* l, int type) {
     printf("END\n");
 }
 
-uint32_t ldc_taille(struct ldc* l){
-    if(l==NULL) {
+uint32_t ldc_taille(struct ldc* l) {
+    if (l == NULL) {
         return 0;
     }
     struct ldc* tete = l;
     uint32_t cpt = 1;
     l = l->suiv;
-    while(l != tete) {
+    while (l != tete) {
         cpt++;
         l = l->suiv;
     }
-   return cpt;
+    return cpt;
 }
 
-struct ldc* ldc_recupere_nieme(struct ldc* e, uint8_t n){
-    uint16_t pos_ap = 0;
-    while(pos_ap != n) {
+struct ldc* ldc_recupere_nieme(struct ldc* e, uint32_t n) {
+    if (e == NULL) {
+        return NULL;
+    }
+
+    uint32_t taille = ldc_taille(e);
+    if (n >= taille) {
+        return NULL;
+    }
+
+    uint32_t pos_ap = 0;
+    while (pos_ap < n) {
         pos_ap++;
         e = e->suiv;
     }
@@ -74,12 +82,17 @@ void ldc_supprime(struct ldc** pl, struct ldc* e) {
     }
     e->prev->suiv = e->suiv;
     e->suiv->prev = e->prev;
-
     free(e);
 }
 
-void ldc_libere(struct ldc* l){
-    while(l != NULL) {
-        ldc_supprime(&l,l);
+void ldc_libere(struct ldc* l) {
+    if (l == NULL) return;
+
+    uint32_t taille = ldc_taille(l);
+    for (uint32_t i = 0; i < taille; i++) {
+        struct ldc* next = l->suiv;
+        free(l->data);
+        free(l);
+        l = next;
     }
 }

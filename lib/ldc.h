@@ -23,7 +23,7 @@ extern uint32_t ldc_taille(struct ldc* l);
 // préconditions:
 //   - e non NULL
 //   - il y a au moins n éléments après e
-extern struct ldc* ldc_recupere_nieme(struct ldc* e, uint8_t n);
+extern struct ldc* ldc_recupere_nieme(struct ldc* e, uint32_t n);
 
 // Supprime l'élément e de la liste pointée par pl
 // et libère la mémoire associée à e.
