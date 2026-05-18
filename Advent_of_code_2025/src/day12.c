@@ -57,7 +57,7 @@ int main(void) {
         return 1;
     }
     int nb = traiter_fichier(fichier);
-    printf("%d\n",nb);
+    printf("P1 : %d\n",nb);
     fclose(fichier);
     return 0;
 }

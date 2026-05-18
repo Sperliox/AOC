@@ -142,7 +142,7 @@ void traiter_fichier(FILE* f) {
             tok = strtok(NULL, " ");
         }
     }
-    printf("1: %llu\n", parcourir_dico(dict, "you","out"));
+    printf("P1 : %llu\n", parcourir_dico(dict, "you","out"));
     unsigned long long nb2;
     unsigned long long a1 = parcourir_dico(dict,"svr","fft");
     unsigned long long b1 = parcourir_dico(dict,"fft","dac");
@@ -151,7 +151,7 @@ void traiter_fichier(FILE* f) {
     unsigned long long b2 = parcourir_dico(dict,"dac","fft");
     unsigned long long c2 = parcourir_dico(dict,"fft","out");
     nb2 = a1*b1*c1 + a2*b2*c2;
-    printf("2: %llu\n", nb2);
+    printf("P2 : %llu\n", nb2);
     free_dict(dict);
 }
 

@@ -109,8 +109,11 @@ int main(void) {
         fprintf(stderr, "Impossible d'ouvrir le fichier.\n");
         return 1;
     }
-    long nb = traiter_fichier(fichier,calculer_miroir2);
-    printf("%ld\n",nb);
+    long res1 = traiter_fichier(fichier, calculer_miroir);
+    rewind(fichier);
+    long res2 = traiter_fichier(fichier, calculer_miroir2);
+    printf("P1 : %ld\n", res1);
+    printf("P2 : %ld\n", res2);
     fclose(fichier);
     return 0;
 }

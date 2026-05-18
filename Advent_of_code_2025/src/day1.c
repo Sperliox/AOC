@@ -1,6 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <ctype.h>
 #include <string.h>
 #include <stdbool.h>
 
@@ -61,8 +59,11 @@ int main(void) {
         fprintf(stderr, "Impossible d'ouvrir le fichier.\n");
         return 1;
     }
-    int nb = traiter_fichier2(fichier);
-    printf("%d\n",nb);
+    int res1 = traiter_fichier1(fichier);
+    rewind(fichier);
+    int res2 = traiter_fichier2(fichier);
+    printf("P1 : %d\n", res1);
+    printf("P2 : %d\n", res2);
     fclose(fichier);
     return 0;
 }

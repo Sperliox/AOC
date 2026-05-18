@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 #define MAX 150
@@ -61,9 +60,11 @@ int main(void) {
         perror("Impossible d'ouvrir le fichier");
         return 1;
     }
-    long nb = traiter_fichier2(fichier);
-    printf("%ld\n", nb);
-
+    long long res1 = traiter_fichier1(fichier);
+    rewind(fichier);
+    long long res2 = traiter_fichier2(fichier);
+    printf("P1 : %lld\n", res1);
+    printf("P2 : %lld\n", res2);
     fclose(fichier);
     return 0;
 }

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <float.h>
-#include "../lib/union_find.h"
+#include "../../lib/union_find.h"
 
 #define K 1000
 #define NMAX 2000
@@ -105,7 +105,7 @@ void compute_CC_until_one(Point3D* pts, int n, int CC[NMAX]) {
         CC[i] = (root == i) ? uf_size(uf, i) : -1;
     }
 
-    printf("2: %ld\n",pts[last_pair.i].x * pts[last_pair.j].x);
+    printf("P2 : %ld\n",pts[last_pair.i].x * pts[last_pair.j].x);
     uf_free(uf);
     free(pairs);
 }
@@ -123,7 +123,7 @@ void top3_CC_select(int n, int CC[NMAX]) {
         if (val > top3[min_idx])
             top3[min_idx] = val;
     }
-    printf("1 : %d\n", top3[0] * top3[1] * top3[2]);
+    printf("P1 : %d\n", top3[0] * top3[1] * top3[2]);
 }
 
 int main(void) {
@@ -135,11 +135,9 @@ int main(void) {
     }
     int CC[NMAX];
 
-    // --- PART 1 ---
-    //compute_CC(pts, n, CC);
-    //top3_CC_select(n, CC);
+    compute_CC(pts, n, CC);
+    top3_CC_select(n, CC);
 
-    // --- PART 2 ---
     compute_CC_until_one(pts, n, CC);
 
     free(pts);

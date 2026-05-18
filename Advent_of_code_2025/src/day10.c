@@ -1,9 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <ctype.h>
 #include <string.h>
 #include <stdbool.h>
-#include "../lib/queue.h"
+#include "../../lib/queue.h"
 #include <glpk.h>
 
 typedef struct {
@@ -234,8 +233,11 @@ int main(void) {
         fprintf(stderr, "Impossible d'ouvrir le fichier.\n");
         return 1;
     }
-    int nb = traiter_fichier(fichier,resolve_line2);
-    printf("%d\n",nb);
+    int res1 = traiter_fichier(fichier, resolve_line1);
+    rewind(fichier);
+    int res2 = traiter_fichier(fichier, resolve_line2);
+    printf("P1 : %d\n", res1);
+    printf("P2 : %d\n", res2);
     fclose(fichier);
     return 0;
 }

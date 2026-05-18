@@ -4,12 +4,12 @@
 
 #define NMAX 500
 
-bool rectangle_inside(int x1,int y1,int x2,int y2, int pts[][2], int nb_ligne){
+bool rectangle_inside(int x1,int y1,int x2,int y2, int pts[][2], int nb_ligne) {
     int xmin = x1 < x2 ? x1 : x2;
     int xmax = x1 > x2 ? x1 : x2;
     int ymin = y1 < y2 ? y1 : y2;
     int ymax = y1 > y2 ? y1 : y2;
-    for(int i=0;i<nb_ligne;i++){
+    for(int i=0;i<nb_ligne;i++) {
         int next = (i+1)%nb_ligne;
         bool outside = 
             (pts[i][1] >= ymax && pts[next][1] >= ymax) ||
@@ -35,8 +35,8 @@ long long traiter_fichier(FILE* fichier,bool inscrit) {
         pts[nb_ligne][0] = a;
         pts[nb_ligne++][1] = b;
     } 
-    for(int i = 0;i<nb_ligne;i++){
-        for(int j=i+1;j<nb_ligne;j++){
+    for(int i = 0;i<nb_ligne;i++) {
+        for(int j=i+1;j<nb_ligne;j++) {
             int x1 = pts[i][0];
             int y1 = pts[i][1];
             int x2 = pts[j][0];
@@ -63,8 +63,11 @@ int main(void) {
         fprintf(stderr, "Impossible d'ouvrir le fichier.\n");
         return 1;
     }
-    long long nb = traiter_fichier(fichier,true);
-    printf("%lld\n",nb);
+    long long res1 = traiter_fichier(fichier, false);
+    rewind(fichier);
+    long long res2 = traiter_fichier(fichier, true);
+    printf("P1 : %lld\n", res1);
+    printf("P2 : %lld\n", res2);
     fclose(fichier);
     return 0;
 }

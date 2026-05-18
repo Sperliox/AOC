@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <ctype.h>
 #include <string.h>
 #include <stdbool.h>
@@ -63,7 +62,7 @@ long maxLigne1(const char ligne[]) {
 }
 
 
-long traiter_fichier1(FILE* fichier,long (*maxLigne)(const char *)) {
+long traiter_fichier(FILE* fichier,long (*maxLigne)(const char *)) {
     long nb = 0;
     char ligne[500];
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
@@ -80,8 +79,11 @@ int main(void) {
         fprintf(stderr, "Impossible d'ouvrir le fichier.\n");
         return 1;
     }
-    long nb = traiter_fichier1(fichier,maxLigne1);
-    printf("%ld\n",nb);
+    long res1 = traiter_fichier(fichier, maxLigne1);
+    rewind(fichier);
+    long res2 = traiter_fichier(fichier, maxLigne2);
+    printf("P1 : %ld\n", res1);
+    printf("P2 : %ld\n", res2);
     fclose(fichier);
     return 0;
 }
