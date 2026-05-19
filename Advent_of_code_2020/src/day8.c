@@ -54,10 +54,6 @@ void lire_fichier(FILE* fichier) {
     char ligne[256];
     DynamicArray* tab = dynamic_array_create(10,TYPE_DEFAULT);
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
-        ligne[strcspn(ligne, "\r\n")] = '\0';
-        if (ligne[0] == '\0') {
-            continue;
-        }
         char opp[256] = {0}; 
         int n;
         if (sscanf(ligne, "%255s %d", opp, &n) != 2) {
@@ -68,7 +64,6 @@ void lire_fichier(FILE* fichier) {
             dynamic_array_destroy(tab);
             return;
         }
-
         strncpy(new->fct, opp, sizeof(new->fct) - 1);
         new->fct[sizeof(new->fct) - 1] = '\0';
         new->nb = n;
@@ -80,13 +75,10 @@ void lire_fichier(FILE* fichier) {
     for (unsigned long long i = 0; i < tab->size; i++) {
 
     Data* d = tab->data[i];
-
-    /* On ignore acc */
     if (!strcmp(d->fct, "acc")) {
         continue;
     }
-
-    /* Swap temporaire */
+    // Swap nop <-> jmp
     if (!strcmp(d->fct, "nop")) {
         strcpy(d->fct, "jmp");
     }
@@ -102,7 +94,7 @@ void lire_fichier(FILE* fichier) {
         break;
     }
 
-    /* Remise état initial */
+    // Remise à 0
     if (!strcmp(d->fct, "nop")) {
         strcpy(d->fct, "jmp");
     }

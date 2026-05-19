@@ -76,10 +76,6 @@ void lire_fichier(FILE* fichier) {
     }
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
         char *end = strstr(ligne, " bags");
-        if (!end) {
-            fprintf(stderr, "Ligne invalide : %s\n", ligne);
-            continue;
-        }
         int len = end - ligne;
         if (len >= 63)
             len = 63;
@@ -87,10 +83,6 @@ void lire_fichier(FILE* fichier) {
         strncpy(container, ligne, len);
         container[len] = '\0';
         char *p = strstr(ligne, "contain");
-        if (!p) {
-            fprintf(stderr, "Mot 'contain' absent : %s\n", ligne);
-            continue;
-        }
         p += strlen("contain");
         if (strstr(p, "no other bags")) {
             continue;
@@ -101,13 +93,7 @@ void lire_fichier(FILE* fichier) {
 
             if (*p == '\0' || *p == '\n')
                 break;
-            char *old = p;
-
             long nb = strtol(p, &p, 10);
-            if (old == p) {
-                fprintf(stderr, "Erreur parsing quantité : %s\n", ligne);
-                break;
-            }
             while (*p == ' ')
                 p++;
 
