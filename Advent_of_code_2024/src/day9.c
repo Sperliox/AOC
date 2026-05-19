@@ -152,7 +152,7 @@ int traiter_fichier(FILE *fichier) {
     unsigned long sum1 = check_sum1(nb_tab, taille);
     unsigned long sum2 = check_sum2(nb_tab_copy, taille);
 
-    printf("P1 : %lu , P2 : %lu\n", sum1, sum2);
+    printf("P1 : %lu\nP2 : %lu\n", sum1, sum2);
     return 0;
 }
 

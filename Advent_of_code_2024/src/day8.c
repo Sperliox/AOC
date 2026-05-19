@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 typedef struct {
@@ -139,7 +138,7 @@ int traiter_fichier(FILE* fichier) {
     }
     nb = cpt_antennes2(tab_freq, taille);
     int nb2 = cpt_antennes(tab_freq,taille);
-    printf("P1:%d\n",nb2);
+    printf("P1 : %d\n",nb2);
     return nb;
 }
 
@@ -152,7 +151,7 @@ int main(void) {
     }
     int nb = traiter_fichier(fichier);
     if (nb >= 0) {
-        printf("P2:%d\n", nb);
+        printf("P2 : %d\n", nb);
     }
     fclose(fichier);
     return 0;

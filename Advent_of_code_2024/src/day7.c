@@ -60,7 +60,7 @@ int main(void) {
     fclose(fichier);
     fichier = fopen("entree/docday7.txt", "r");
     unsigned long long nb2 = traiter_fichier(fichier,true);
-    printf("P1 :  %llu ; P2 : %llu\n", nb1,nb2);
+    printf("P1 : %llu\nP2 : %llu\n", nb1,nb2);
     fclose(fichier);
     return 0;
 }

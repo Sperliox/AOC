@@ -117,7 +117,7 @@ int main(void) {
     }
     int resultats[2];
     traiter_fichier(fichier, resultats);
-    printf("P1 : %d; P2 : %d\n", resultats[0], resultats[1]);
+    printf("P1 : %d\nP2 : %d\n", resultats[0], resultats[1]);
 
     fclose(fichier);
     return 0;

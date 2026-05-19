@@ -75,14 +75,18 @@ int traiter_fichier(FILE *f) {
     return sum;
 }
 
-int main() {
-    FILE *f = fopen("entree/docday3.txt", "r");
-    if (f == NULL) {
-        printf("Erreur d'ouverture du fichier.\n");
-        return 0;
+int main(void) {
+    FILE *fichier;
+    fichier = fopen("entree/docday3.txt", "r");
+    if (fichier == NULL) {
+        fprintf(stderr, "Impossible d'ouvrir le fichier.\n");
+        return 1;
     }
-    int nb = traiter_fichier2(f); 
-    fclose(f); 
-    printf("%d\n", nb); 
+    int res1 = traiter_fichier(fichier);
+    rewind(fichier);
+    int res2 = traiter_fichier2(fichier);
+    printf("P1 : %d\n", res1);
+    printf("P2 : %d\n", res2);
+    fclose(fichier);
     return 0;
 }

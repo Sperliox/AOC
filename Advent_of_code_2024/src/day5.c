@@ -3,10 +3,6 @@
 #include <string.h>
 #include <stdbool.h>
 
-
-//5184
-
-
 typedef struct {
     int nombre;            
     int tableau[100];
@@ -88,7 +84,7 @@ void traiter_fichier(FILE* fichier) {
             }
         }
     }
-    printf("%d  %d\n",nb_corr,nb_false);
+    printf("P1 : %d\nP2 : %d\n",nb_corr,nb_false);
 }
 
 int main(void) {

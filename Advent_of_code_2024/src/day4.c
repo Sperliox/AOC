@@ -103,8 +103,10 @@ int main() {
     }
     fclose(file);
     collone = strlen(grid[0]);
-    int nb = count_xmas_occurrences2();
-    printf("%d\n",nb);
+    int res1 = count_xmas_occurrences();
+    int res2 = count_xmas_occurrences2();
+    printf("P1 : %d\n", res1);
+    printf("P2 : %d\n", res2);;
 
     return 0;
 }

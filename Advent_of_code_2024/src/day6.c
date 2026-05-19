@@ -132,9 +132,9 @@ int main(void) {
     char start_dir = 'a';
     parse_input(file, grid, &start_i, &start_j, &start_dir);
     int visited_count = simulate_guard(grid, start_i, start_j, start_dir);
-    printf("P1 %d\n", visited_count);
+    printf("P1 : %d\n", visited_count);
     int obstacle_count = simulate_obstacle(grid, start_i, start_j, start_dir);
-    printf("P2 %d\n", obstacle_count);
+    printf("P2 : %d\n", obstacle_count);
     fclose(file);
     return 0;
 }
