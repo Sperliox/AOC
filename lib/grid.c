@@ -59,3 +59,34 @@ void grid_print(Grid *g) {
     for (int i = 0; i < g->rows; i++)
         printf("%s\n", g->cells[i]);
 }
+
+Grid* grid_copy(Grid* g) {
+    if(!g || !g->cells) {
+        return NULL;
+    }
+    Grid *g1 = malloc(sizeof(Grid));
+    g1->rows = g->rows;
+    g1->cols = g->cols;
+    g1->cells = malloc(g1->rows * sizeof(char*));
+    for(int i=0; i<g1->rows; i++){
+        g1->cells[i] = malloc((g1->cols + 1) * sizeof(char));
+        strcpy(g1->cells[i],g->cells[i]);
+    }
+    return g1;
+}
+
+int grid_equals(Grid* g1, Grid* g2) {
+    if(!g1 || !g2 || !g1->cells || !g2->cells) {
+        return 0;
+    }
+    if(g1->rows != g2->rows || g1->cols != g2->cols) {
+        return 0;
+    }
+    for(int i=0; i<g1->rows; i++) {
+        if(strcmp(g1->cells[i],g2->cells[i])) {
+            return 0;
+        }
+    }
+    return 1;
+}
+

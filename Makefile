@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Werror -Wpedantic -O3 -I../lib
+CFLAGS = -Wall -Werror -Wpedantic -O3 -g -I../lib
 LDFLAGS = -lm -lglpk
 
 SRC_DIR = src
