@@ -117,8 +117,8 @@ void lire_fichier(FILE* fichier) {
             strcpy(original_name, name);
             snprintf(suffix, sizeof(suffix), "-%ld", nb);
             strcat(name, suffix);
-            add_link(g1, container, name);
-            add_link(g2, original_name, container);
+            add_link(g1, strdup(container), strdup(name));
+            add_link(g2, strdup(original_name), strdup(container));
             while (*p && *p != ',')
                 p++;
         }

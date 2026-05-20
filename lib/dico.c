@@ -3,15 +3,35 @@
 #include "type.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-Dict* create_dico(TypeDonnee type_keys, TypeDonnee type_values){
-    Dict* dico = malloc(sizeof(Dict));
-    if(!dico) {
-        return NULL;
+static long long binary_search(Dict* dico, void* key, int* found) {
+    long long left = 0;
+    long long right = dico->size - 1;
+    while (left <= right) {
+        long long mid = left + (right - left) / 2;
+        int cmp = compare(dico->type_keys, key, dico->keys->data[mid]);
+        if (cmp == 0) {
+            *found = 1;
+            return mid;
+        }
+        if (cmp < 0)
+            right = mid - 1;
+        else
+            left = mid + 1;
     }
+
+    *found = 0;
+    return left;
+}
+
+Dict* create_dico(TypeDonnee type_keys, TypeDonnee type_values) {
+    Dict* dico = malloc(sizeof(Dict));
+    if (!dico)
+        return NULL;
     dico->keys = dynamic_array_create(10, type_keys);
     dico->values = dynamic_array_create(10, type_values);
-    if(!dico->keys || !dico->values) {
+    if (!dico->keys || !dico->values) {
         free(dico);
         return NULL;
     }
@@ -21,50 +41,70 @@ Dict* create_dico(TypeDonnee type_keys, TypeDonnee type_values){
     return dico;
 }
 
-void destruct_dico(Dict* dico){
+void destruct_dico(Dict* dico) {
+    if (!dico)
+        return;
     dynamic_array_destroy(dico->keys);
     dynamic_array_destroy(dico->values);
     free(dico);
 }
 
+
 void add_values(Dict* dico, void* key, void* value) {
-    if (!dico || !key || !dico->keys || !dico->values)
+    if (!dico || !key || !value)
         return;
-    for (int i = 0; i < dico->size; i++) {
-        if (equals(dico->type_keys, key, dico->keys->data[i])) {
-            dico->values->data[i] = value;
-            return;
-        }
+    int found;
+    long long pos = binary_search(dico, key, &found);
+    void** values = dico->values->data;
+    if (found) {
+        free(values[pos]);
+        values[pos] = value;
+        free(key);
+        return;
     }
-    char *copy = strdup((char*)key);
-    dynamic_array_push(dico->keys, copy);
-    dynamic_array_push(dico->values, value);
+    void* key_copy = NULL;
+    switch (dico->type_keys) {
+        case TYPE_LONG_LONG:
+            key_copy = malloc(sizeof(long long));
+            *(long long*)key_copy = *(long long*)key;
+            break;
+        case TYPE_STRING:
+            key_copy = strdup((char*)key);
+            break;
+        default:
+            free(key);
+            free(value);
+            return;
+    }
+    dynamic_array_insert(dico->keys, pos, key_copy);
+    dynamic_array_insert(dico->values, pos, value);
     dico->size++;
+    free(key);
 }
 
-void* get_value(Dict* dico, void* key){
-    if(!dico || !dico->keys || !dico->values){
-        return NULL;
-    }
-    for(int i=0; i<dico->size; i++) {
-        if(equals(dico->type_keys, key, dico->keys->data[i])){
-            return dico->values->data[i];
-        }
-    }
-    return NULL;
-} 
 
-void* get_key(Dict* dico, void* value){
-    if(!dico || !dico->keys || !dico->values){
+void* get_value(Dict* dico, void* key) {
+    if (!dico || !key)
         return NULL;
-    }
-    for(int i=0; i<dico->size; i++) {
-        if(equals(dico->type_values, value, dico->values->data[i])){
-            return dico->keys->data[i];
-        }
+    int found;
+    long long pos = binary_search(dico, key, &found);
+    if (!found)
+        return NULL;
+    return dico->values->data[pos];
+}
+
+void* get_key(Dict* dico, void* value) {
+    if (!dico || !value)
+        return NULL;
+    void** keys = dico->keys->data;
+    void** values = dico->values->data;
+    for (long long i = 0; i < dico->size; i++) {
+        if (equals(dico->type_values, value, values[i]))
+            return keys[i];
     }
     return NULL;
-} 
+}
+
 void affiche_dico(Dict* dico) {
     for(int i=0; i<dico->size; i++) {
         affiche(dico->keys->data[i], dico->type_keys);

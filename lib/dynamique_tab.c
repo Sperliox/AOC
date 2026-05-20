@@ -86,8 +86,8 @@ static void swap(void** a, void** b) {
 static int partition(void** data, int low, int high, TypeDonnee type) {
     void* pivot = data[high];
     int i = low - 1;
-    for (int j =low; j < high; j++) {
-        if (compare(type, data[j], pivot)) {
+    for (int j = low; j < high; j++) {
+        if (compare(type, data[j], pivot) < 0) {
             i++;
             swap(&data[i], &data[j]);
         }
@@ -112,19 +112,27 @@ void dynamic_array_sort(DynamicArray* array) {
 }
 
 void* dynamic_array_max(DynamicArray* array){
-    void* max = NULL;
-    if(!array || !array->data) {
+    if (!array || !array->data || array->size == 0)
         return NULL;
-    }
-
-    for(unsigned long long i = 0; i<array->size;i++ ){
-        if(!max) {
-            max = array->data[i];
-            continue;
-        }
-        if(compare(array->type, max,array->data[i])) {
+    void* max = array->data[0];
+    for (unsigned long long i = 1; i < array->size; i++) {
+        if (compare(array->type, max, array->data[i]) < 0) {
             max = array->data[i];
         }
     }
     return max;
+}
+
+void dynamic_array_insert(DynamicArray* array, unsigned long long pos, void* element) {
+    if (!array || pos > array->size)
+        return;
+    if (array->size >= array->capacity) {
+        array->capacity *= 2;
+        array->data = realloc(array->data, array->capacity * sizeof(void*));
+    }
+    for (long long i = array->size; i > (long long)pos; i--) {
+        array->data[i] = array->data[i - 1];
+    }
+    array->data[pos] = element;
+    array->size++;
 }

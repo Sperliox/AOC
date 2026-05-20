@@ -16,7 +16,7 @@ typedef enum {
 //Affiche la donne passé en parametre en fct de son type
 void affiche(void* data, int type);
 
-//Compare a et b (0 si a>=b ; 1 sinon)
+//Compare a et b 
 int compare(int type, void* a, void* b);
 
 //Renvoie 1 si a==b et 0 sinon 

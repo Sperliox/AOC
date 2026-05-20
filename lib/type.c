@@ -78,22 +78,26 @@ void affiche(void* data, int type){
 int compare(int type, void* a, void* b) {
     switch (type) {
         case TYPE_INT:
-            return (*(int*)a < *(int*)b) ? 1 : 0;
+            return (*(int*)a > *(int*)b)
+                 - (*(int*)a < *(int*)b);
         case TYPE_STRING:
-            return (strcmp(*(char**)a, *(char**)b) < 0) ? 1 : 0;
+            return strcmp((char*)a, (char*)b);
         case TYPE_DOUBLE: {
             double diff = *(double*)a - *(double*)b;
-            return (fabs(diff) < EPSILON) ? 0 : (diff < 0 ? 1 : 0);
+            if (fabs(diff) < EPSILON)
+                return 0;
+            return diff > 0 ? 1 : -1;
         }
         case TYPE_LONG:
-            return (*(long*)a < *(long*)b) ? 1 : 0;
+            return (*(long*)a > *(long*)b)
+                 - (*(long*)a < *(long*)b);
         case TYPE_LONG_LONG:
-            return (*(long long*)a < *(long long*)b) ? 1 : 0;
+            return (*(long long*)a > *(long long*)b)
+                 - (*(long long*)a < *(long long*)b);
         default:
-            return -1;
+            return 0;
     }
 }
-
 
 int equals(int type, void* a, void* b) {
     switch (type) {
