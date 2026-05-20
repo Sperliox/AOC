@@ -1,71 +1,43 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 #include <stdbool.h>
-#include <ctype.h>
+#include "../../lib/stack.h"
+#include "../../lib/dynamique_tab.h"
 
-#define NB_LIGNES 5
+#define NB_LIGNES 4
 
 
 typedef enum { NODE_INT, NODE_OP } NodeType;
 
-typedef struct stack {
+typedef struct {
     NodeType kind;
-    int number;
+    long n;
     char op;
-    struct stack *next;
-} stack;
+}Data;
 
-stack* tab_stack[500];
-
-void push_int(stack **s, int value) {
-    stack *n = malloc(sizeof(stack));
-    n->kind = NODE_INT;
-    n->number = value;
-    n->next = *s;
-    *s = n;
-}
-
-void push_op(stack **s, char op) {
-    stack *n = malloc(sizeof(stack));
-    n->kind = NODE_OP;
-    n->op = op;
-    n->next = *s;
-    *s = n;
-}
-
-stack* pop_node(stack **s) {
-    if (*s == NULL) return NULL;
-    stack *top = *s;
-    *s = top->next;
-    return top;
-}
-
-long mult(stack **s) {
-    long val = 1;
-    stack *node;
-    while ((node = pop_node(s)) != NULL) {
-        if (node->kind == NODE_INT)
-            val *= node->number;
-        free(node);
-    }
-    return val;
-}
-
-long add(stack **s) {
+long calcul(Stack* s, char op) {
     long val = 0;
-    stack *node;
-    while ((node = pop_node(s)) != NULL) {
-        if (node->kind == NODE_INT){
-            val += node->number;
+    if (op == '*') {
+        val = 1;
+    }
+    Data node;
+    while (s->top != -1) {
+        stack_pop(s, &node);
+        if (node.kind == NODE_INT){
+            if(op == '*') {
+                val*= node.n;
+            }
+            else {
+                val+= node.n;
+            }
         }
-        free(node);
     }
     return val;
 }
 
-
-long traiter_fichier(FILE* f, long (*mult)(stack **), long (*add)(stack **)){
+long traiter_fichier(FILE* f) {
     char *buffer = NULL;
     size_t buffer_size = 0;
     ssize_t line_length;
@@ -73,15 +45,17 @@ long traiter_fichier(FILE* f, long (*mult)(stack **), long (*add)(stack **)){
     int nb_cols = 0;
     for (int i = 0; i < NB_LIGNES; i++) {
         if ((line_length = getline(&buffer, &buffer_size, f)) == -1) {
-            fprintf(stderr, "Erreur : le fichier a moins de 5 lignes.\n");
+            fprintf(stderr, "Erreur : le fichier a moins de %d lignes.\n", NB_LIGNES);
             free(buffer);
+            for (int j = 0; j < i; j++) {
+                free(lignes[j]);
+            }
             return -1;
         }
         lignes[i] = strdup(buffer);
     }
     free(buffer);
 
-    // Compter le nombre de colonnes
     char *temp = strdup(lignes[NB_LIGNES - 1]);
     char *token = strtok(temp, " \t\n");
     while (token) {
@@ -90,64 +64,73 @@ long traiter_fichier(FILE* f, long (*mult)(stack **), long (*add)(stack **)){
     }
     free(temp);
 
-    // Initialiser les piles
-    stack *tab_stack[nb_cols];
-    for (int i = 0; i < nb_cols; i++) {
-        tab_stack[i] = NULL;
+    Stack** stacks = malloc(nb_cols * sizeof(Stack*));
+    for (int col = 0; col < nb_cols; col++) {
+        stacks[col] = stack_create(10, sizeof(Data));
     }
 
-    // Empiler les nombres
     for (int i = NB_LIGNES - 2; i >= 0; i--) {
         temp = strdup(lignes[i]);
         token = strtok(temp, " \t\n");
         for (int col = 0; col < nb_cols && token; col++) {
             long value = strtol(token, NULL, 10);
-            push_int(&tab_stack[col], value);
+            Data d;
+            d.kind = NODE_INT;
+            d.n = value;
+            stack_push(stacks[col], &d);
             token = strtok(NULL, " \t\n");
         }
         free(temp);
     }
 
-    // Empiler les opérateurs
+    // Push operators onto the stacks (from the last line)
     temp = strdup(lignes[NB_LIGNES - 1]);
     token = strtok(temp, " \t\n");
     for (int col = 0; col < nb_cols && token; col++) {
-        push_op(&tab_stack[col], token[0]);
+        Data d;
+        d.kind = NODE_OP;
+        d.op = token[0];
+        stack_push(stacks[col], &d);
         token = strtok(NULL, " \t\n");
     }
     free(temp);
 
-    // Libérer les lignes temporaires
+    // Free the lines
     for (int i = 0; i < NB_LIGNES; i++) {
         free(lignes[i]);
     }
 
-    // Calculer le résultat
+    // Calculate the result
     long res = 0;
-    for (int i = 0; i < nb_cols; i++) {
-        stack *op_node = pop_node(&tab_stack[i]);
-        if (op_node) {
-            if (op_node->kind == NODE_OP && op_node->op == '*') {
-                res += mult(&tab_stack[i]);
-            } else {
-                res += add(&tab_stack[i]);
+    for (int col = 0; col < nb_cols; col++) {
+        if (!stack_empty(stacks[col])) {
+            Data op_node;
+            stack_pop(stacks[col], &op_node);
+            if (op_node.kind == NODE_OP) {
+                res += calcul(stacks[col],op_node.op);
             }
-            free(op_node);
         }
     }
+    for (int col = 0; col < nb_cols; col++) {
+        stack_free(stacks[col]);
+    }
+    free(stacks);
 
     return res;
 }
 
 
 int main(void) {
-    FILE *fichier = fopen("entree/docday6.txt", "r");
+    FILE *fichier = fopen("test.txt", "r");
     if (!fichier) {
         fprintf(stderr, "Impossible d'ouvrir le fichier.\n");
         return 1;
     }
-    long long nb = traiter_fichier(fichier,mult,add);
-    printf("%lld\n", nb);
+    long res1 = traiter_fichier(fichier);
+    rewind(fichier);
+    long res2 = traiter_fichier(fichier);
+    printf("P1 : %ld\n", res1);
+    printf("P2 : %ld\n", res2);
     fclose(fichier);
     return 0;
 }

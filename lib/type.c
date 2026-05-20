@@ -110,6 +110,6 @@ int equals(int type, void* a, void* b) {
         case TYPE_LONG_LONG:
             return (*(long long*)a == *(long long*)b) ? 1 : 0;
         default:
-            return 0;
+            return a == b;
     }
 }

@@ -1,6 +1,8 @@
 #ifndef STACK_H
 #define STACK_H
 
+#include <stdio.h>
+
 typedef struct {
     void *data;
     int top;

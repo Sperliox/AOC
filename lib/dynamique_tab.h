@@ -26,5 +26,8 @@ void dynamic_array_print(DynamicArray* array);
 //Tri le tableau
 void dynamic_array_sort(DynamicArray* array);
 
+//Renvoie la valeur maximal du tableau
+void* dynamic_array_max(DynamicArray* array);
+
 
 #endif

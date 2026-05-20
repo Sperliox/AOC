@@ -104,9 +104,27 @@ static void quicksort(void** data, int low, int high, TypeDonnee type) {
     }
 }
 
-void dynamic_array_sort(DynamicArray *array) {
+void dynamic_array_sort(DynamicArray* array) {
     if (array == NULL || array->data == NULL || array->size == 0) {
         return;
     }
     quicksort(array->data, 0, array->size - 1,array->type);
+}
+
+void* dynamic_array_max(DynamicArray* array){
+    void* max = NULL;
+    if(!array || !array->data) {
+        return NULL;
+    }
+
+    for(unsigned long long i = 0; i<array->size;i++ ){
+        if(!max) {
+            max = array->data[i];
+            continue;
+        }
+        if(compare(array->type, max,array->data[i])) {
+            max = array->data[i];
+        }
+    }
+    return max;
 }
