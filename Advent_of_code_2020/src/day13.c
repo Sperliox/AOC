@@ -66,7 +66,6 @@ void lire_fichier(FILE* fichier) {
         }
         token = strtok(NULL, ",");
     }
-    dynamic_array_print(tab);
     res1 = calcul(val,tab);
     res2 = calcul2(tab);
     printf("P1 : %lld\n",res1);
