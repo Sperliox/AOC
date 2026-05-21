@@ -51,8 +51,10 @@ void destruct_dico(Dict* dico) {
 
 
 void add_values(Dict* dico, void* key, void* value) {
-    if (!dico || !key || !value)
+    if (!dico || !key || !value) {
+        printf("toto");
         return;
+    }
     int found;
     long long pos = binary_search(dico, key, &found);
     void** values = dico->values->data;
@@ -60,6 +62,7 @@ void add_values(Dict* dico, void* key, void* value) {
         free(values[pos]);
         values[pos] = value;
         free(key);
+        printf("toto");
         return;
     }
     void* key_copy = NULL;
@@ -67,6 +70,14 @@ void add_values(Dict* dico, void* key, void* value) {
         case TYPE_LONG_LONG:
             key_copy = malloc(sizeof(long long));
             *(long long*)key_copy = *(long long*)key;
+            break;
+        case TYPE_LONG:
+            key_copy = malloc(sizeof(long));
+            *(long*)key_copy = *(long*)key;
+            break;
+        case TYPE_INT:
+            key_copy = malloc(sizeof(int));
+            *(int*)key_copy = *(int*)key;
             break;
         case TYPE_STRING:
             key_copy = strdup((char*)key);
