@@ -52,7 +52,6 @@ void destruct_dico(Dict* dico) {
 
 void add_values(Dict* dico, void* key, void* value) {
     if (!dico || !key || !value) {
-        printf("toto");
         return;
     }
     int found;
@@ -62,7 +61,6 @@ void add_values(Dict* dico, void* key, void* value) {
         free(values[pos]);
         values[pos] = value;
         free(key);
-        printf("toto");
         return;
     }
     void* key_copy = NULL;
