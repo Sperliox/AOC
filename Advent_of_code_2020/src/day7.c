@@ -4,7 +4,8 @@
 #include "../../lib/graph.h"
 
 long long parcours_recursif_aux(Graphe* g, int sommet, int* vu, long long* nb_bag, int* nb_bags, long long* nb) {
-    struct ldc* l = g->link->data[sommet];
+    struct ldc** ll = g->link->data[sommet];
+    struct ldc* l = *ll;
     long long total = 0;
     for (unsigned int i = 0; i < ldc_taille(l); i++) {
         void* d = ldc_recupere_nieme(l, i)->data;
@@ -117,8 +118,8 @@ void lire_fichier(FILE* fichier) {
             strcpy(original_name, name);
             snprintf(suffix, sizeof(suffix), "-%ld", nb);
             strcat(name, suffix);
-            add_link(g1, strdup(container), strdup(name));
-            add_link(g2, strdup(original_name), strdup(container));
+            add_link(g1, container, strdup(name));
+            add_link(g2, original_name, strdup(container));
             while (*p && *p != ',')
                 p++;
         }
