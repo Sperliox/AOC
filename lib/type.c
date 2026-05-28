@@ -52,7 +52,8 @@ static void affiche_long_long(void* data) {
 }
 
 
-void affiche(void* data, int type){
+void affiche(void* data, int type) {
+
     switch (type) {
         case TYPE_INT:
             affiche_int(data);

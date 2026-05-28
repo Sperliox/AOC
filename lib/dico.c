@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "ldc.h"
 
 static long long binary_search(Dict* dico, void* key, int* found) {
     long long left = 0;
@@ -51,14 +52,13 @@ void destruct_dico(Dict* dico) {
 
 
 void add_values(Dict* dico, void* key, void* value) {
-    if (!dico || !key || !value) {
+    if (!dico || !key) {
         return;
     }
     int found;
     long long pos = binary_search(dico, key, &found);
     void** values = dico->values->data;
     if (found) {
-        free(values[pos]);
         values[pos] = value;
         free(key);
         return;
@@ -82,7 +82,6 @@ void add_values(Dict* dico, void* key, void* value) {
             break;
         default:
             free(key);
-            free(value);
             return;
     }
     dynamic_array_insert(dico->keys, pos, key_copy);
@@ -117,8 +116,14 @@ void* get_key(Dict* dico, void* value) {
 void affiche_dico(Dict* dico) {
     for(int i=0; i<dico->size; i++) {
         affiche(dico->keys->data[i], dico->type_keys);
-        printf(" -> ");
-        affiche(dico->values->data[i], dico->type_values);
+        if(dico->type_values == TYPE_LDC){ 
+            printf(" : ");
+            ldc_affiche(*(struct ldc**) dico->values->data[i],TYPE_LONG_LONG);
+        }        
+        else {
+            printf(" -> ");
+            affiche(dico->values->data[i], dico->type_values);
+        }
         printf("\n");
     }
 }

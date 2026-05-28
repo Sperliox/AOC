@@ -9,7 +9,12 @@ DynamicArray* dynamic_array_create(unsigned long long initial_capacity, TypeDonn
     if (!array) {
         return NULL;
     }
-    array->data = calloc(initial_capacity, sizeof(void *));
+    if(type == TYPE_LDC) {
+        array->data = calloc(initial_capacity,sizeof(struct ldc*));
+    }
+    else {
+        array->data = calloc(initial_capacity, sizeof(void *));
+    }
     if (!array->data) {
         free(array);
         return NULL;
@@ -26,7 +31,9 @@ void dynamic_array_destroy(DynamicArray* array) {
         for (unsigned long long i = 0; i < array->size; i++) {
             if (array->data[i] == NULL) continue;
             if (array->type == TYPE_LDC) {
-                ldc_libere(array->data[i]);
+                struct ldc** pl = (struct ldc**)array->data[i];
+                ldc_libere(*pl); 
+                free(pl);
             }
             else {
                 free(array->data[i]);
@@ -68,6 +75,9 @@ void dynamic_array_print(DynamicArray* array) {
     }
     printf("Tableau dynamique (taille: %llu, capacité: %llu) : [", array->size, array->capacity);
     for (size_t i = 0; i < array->size; i++) {
+        if (array->type == TYPE_LDC) {
+            ldc_affiche(*(struct ldc**) array->data[i],TYPE_LONG_LONG);
+        }
         affiche(array->data[i], array->type);
         if (i < array->size - 1) {
             printf(", ");

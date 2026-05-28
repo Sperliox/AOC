@@ -88,11 +88,17 @@ void ldc_supprime(struct ldc** pl, struct ldc* e) {
 void ldc_libere(struct ldc* l) {
     if (l == NULL) return;
 
-    uint32_t taille = ldc_taille(l);
-    for (uint32_t i = 0; i < taille; i++) {
-        struct ldc* next = l->suiv;
-        free(l->data);
-        free(l);
-        l = next;
-    }
+    struct ldc* courant = l;
+    struct ldc* suivant = NULL;
+
+    do {
+        suivant = courant->suiv;
+        if (courant->data != NULL) {
+            free(courant->data);
+            courant->data = NULL;
+        }
+        struct ldc* a_liberer = courant;
+        courant = suivant;
+        free(a_liberer);
+    } while (courant != l);
 }

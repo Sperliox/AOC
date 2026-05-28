@@ -44,7 +44,9 @@ void add_node(Graphe* g, void* key) {
     }
 
     add_values(g->dico, key_copy, ptr_val);
-    dynamic_array_push(g->link, NULL);
+    struct ldc** liste = malloc(sizeof(struct ldc*));
+    *liste = NULL;
+    dynamic_array_push(g->link, liste);
 }
 
 void add_link(Graphe* g, void* u, void* v) {
@@ -61,7 +63,7 @@ void add_link(Graphe* g, void* u, void* v) {
     }
 
     int ind_u = *(int*)val_u;
-    ldc_insere_fin((struct ldc**)&g->link->data[ind_u], v);
+    ldc_insere_fin((struct ldc**)g->link->data[ind_u], v);
 }
 
 void affiche_graphe(Graphe* g) {
@@ -70,7 +72,7 @@ void affiche_graphe(Graphe* g) {
         void* key = g->dico->keys->data[i];
         affiche(key, g->dico->type_keys);
         printf(" : ");
-        ldc_affiche(g->link->data[i], g->dico->type_keys);
+        ldc_affiche(*(struct ldc**) g->link->data[i], g->dico->type_keys);
     }
 }
 
