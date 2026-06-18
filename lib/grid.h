@@ -42,6 +42,17 @@ static const int DIR8[8][2] = {
     {1, 1}, {1, -1}, {-1, 1}, {-1, -1}
 };
 
+
+static const int DIR3D[26][3] = {
+    {-1,-1,-1}, {-1,-1,0}, {-1,-1,1}, {-1,0,-1}, {-1,0,0}, {-1,0,1}, {-1,1,-1}, {-1,1,0}, {-1,1,1},
+    {0,-1,-1},  {0,-1,0},  {0,-1,1},  {0,0,-1},            {0,0,1},  {0,1,-1},  {0,1,0},  {0,1,1},
+    {1,-1,-1},  {1,-1,0},  {1,-1,1},  {1,0,-1},  {1,0,0},  {1,0,1},  {1,1,-1},  {1,1,0},  {1,1,1}
+};
+
+//Affiche la grille g
 void grid_print(Grid *g);
+
+//Cree une grille de taille rows*cols avec le caractere c dans chaque case;
+Grid* grid_init(char c, int cols, int rows);
 
 #endif

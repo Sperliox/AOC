@@ -42,6 +42,10 @@ void grid_free(Grid *g) {
 }
 
 int grid_in_bounds(Grid *g, int r, int c) {
+    //if(!g) {
+    //    printf("Error\n");
+    //    return 0;
+    //}
     return r >= 0 && r < g->rows && c >= 0 && c < g->cols;
 }
 
@@ -90,3 +94,21 @@ int grid_equals(Grid* g1, Grid* g2) {
     return 1;
 }
 
+Grid* grid_init(char c, int cols, int rows) {
+    Grid* g = malloc(sizeof(Grid));
+    if (g == NULL) return NULL;
+    g->rows = rows;
+    g->cols = cols;
+    g->cells = malloc(g->rows * sizeof(char*));
+    if (g->cells == NULL) {
+        free(g);
+        return NULL;
+    }
+    for (int i = 0; i < g->rows; i++) {
+        g->cells[i] = malloc(g->cols * sizeof(char));
+        for (int j = 0; j < g->cols; j++) {
+            g->cells[i][j] = c;
+        }
+    }
+    return g;
+}
