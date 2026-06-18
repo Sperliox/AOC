@@ -18,4 +18,8 @@ void queue_push(Queue *q, void *val);
 int queue_pop(Queue *q, void *out);
 int queue_empty(Queue *q);
 
+
+//Fait une deep copy de q
+Queue* queue_copy(const Queue *q);
+
 #endif

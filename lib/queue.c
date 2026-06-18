@@ -45,3 +45,21 @@ int queue_pop(Queue *q, void *out) {
 int queue_empty(Queue* q) {
     return q->size == 0;
 }
+
+Queue* queue_copy(const Queue *q) {
+    if (!q || !q->data || q->capacity <= 0 || q->elem_size == 0) return NULL;
+    Queue *new_q = malloc(sizeof(Queue));
+    if (!new_q) return NULL;
+    new_q->data = malloc((size_t)q->capacity * q->elem_size);
+    if (!new_q->data) {
+        free(new_q);
+        return NULL;
+    }
+    memcpy(new_q->data, q->data, (size_t)q->capacity * q->elem_size);
+    new_q->head = q->head;
+    new_q->tail = q->tail;
+    new_q->size = q->size;
+    new_q->capacity = q->capacity;
+    new_q->elem_size = q->elem_size;    
+    return new_q;
+}
