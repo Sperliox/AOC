@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -Wpedantic -std=gnu11 -g -O3 -I../lib
+CFLAGS = -Wall -Wextra -Werror -Wpedantic -std=gnu11 -O3 -g	 -I../lib
 LDFLAGS = -lm -lglpk
 
 SRC_DIR = src
@@ -23,6 +23,16 @@ all:
 			echo ""; \
 		fi; \
 	done
+
+valgrind:
+	@if [ -d $(BIN_DIR) ] && [ "$$(ls -A $(BIN_DIR))" ]; then \
+		for exe in $(BIN_DIR)/*; do \
+			if [ -x "$$exe" ]; then \
+				echo "$$exe"; \
+				valgrind --leak-check=full --show-leak-kinds=all ./$$exe; \
+			fi; \
+		done; \
+	fi
 
 clean:
 	@rm -rf $(BIN_DIR)

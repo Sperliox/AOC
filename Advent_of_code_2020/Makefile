@@ -24,6 +24,16 @@ all:
 		fi; \
 	done
 
+valgrind:
+	@if [ -d $(BIN_DIR) ] && [ "$$(ls -A $(BIN_DIR))" ]; then \
+		for exe in $(BIN_DIR)/*; do \
+			if [ -x "$$exe" ]; then \
+				echo "$$exe"; \
+				valgrind --leak-check=full --show-leak-kinds=all ./$$exe; \
+			fi; \
+		done; \
+	fi
+
 clean:
 	@rm -rf $(BIN_DIR)
 	@rm -f ../lib/*.o
