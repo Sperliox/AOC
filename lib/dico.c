@@ -59,6 +59,7 @@ void add_values(Dict* dico, void* key, void* value) {
     long long pos = binary_search(dico, key, &found);
     void** values = dico->values->data;
     if (found) {
+        free(values[pos]);
         values[pos] = value;
         free(key);
         return;
