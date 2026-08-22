@@ -32,5 +32,6 @@ void* dynamic_array_max(DynamicArray* array);
 //Insert un element a la position souhaité
 void dynamic_array_insert(DynamicArray* array, unsigned long long pos, void* element);
 
+void* dynamic_array_pop(DynamicArray* array);
 
 #endif

@@ -146,3 +146,13 @@ void dynamic_array_insert(DynamicArray* array, unsigned long long pos, void* ele
     array->data[pos] = element;
     array->size++;
 }
+
+void* dynamic_array_pop(DynamicArray* array) {
+    if (!array || !array->data || array->size == 0) {
+        return NULL;
+    }
+    array->size--;
+    void* element = array->data[array->size];
+    array->data[array->size] = NULL;
+    return element;
+}
