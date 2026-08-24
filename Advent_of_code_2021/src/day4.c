@@ -108,7 +108,6 @@ void traiter_fichier(FILE* fichier) {
             num_tab++;
         }
     }
-    dynamic_array_print(tab_num);
     int min = -1;
     int s_min = 0;
     int max = -1;
@@ -116,7 +115,6 @@ void traiter_fichier(FILE* fichier) {
     for(unsigned int i = 0; i<tab_data->size;i++ ) {
         d_courant = (Data*) tab_data->data[i];
         traiter_grille(d_courant, tab_num);
-        printf("score : %d, coup : %d\n",d_courant->score,d_courant->coup_win);
         if(min == -1 || d_courant->coup_win < min) {
             s_min = d_courant->score;
             min = d_courant->coup_win;
