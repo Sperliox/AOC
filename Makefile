@@ -6,8 +6,23 @@ SRC_DIR = src
 BIN_DIR = bin
 ENTREE_DIR = entree
 
+# Cookie de session AoC (a mettre a la racine, a ne pas commit)
+COOKIE_FILE = .session
+
+# Annees autorisees (incluses)
+YEAR_MIN = 2015
+YEAR_MAX = 2026
+
+# Dossier de l'annee courante (YEAR est passe par la regle %)
+AOC_DIR = Advent_of_code_$(YEAR)
+
 LIB_SRC = $(wildcard ../lib/*.c)
 LIB_OBJ = $(LIB_SRC:.c=.o)
+
+.PHONY: all clean file
+
+# Empeche la regle % de s'appliquer au Makefile lui-meme
+Makefile: ;
 
 all:
 	@for dir in Advent_of_code_20*/; do \
@@ -27,9 +42,15 @@ clean:
 	@$(MAKE) file YEAR=$@
 
 file:
-	@if [ ! -d "$(AOC_DIR)" ]; then \
-		echo "Erreur: dossier $(AOC_DIR) introuvable"; \
+	@if ! echo "$(YEAR)" | grep -Eq '^[0-9]{4}$$' \
+		|| [ "$(YEAR)" -lt $(YEAR_MIN) ] \
+		|| [ "$(YEAR)" -gt $(YEAR_MAX) ]; then \
+		echo "Erreur: annee '$(YEAR)' invalide (entre $(YEAR_MIN) et $(YEAR_MAX) inclus)"; \
 		exit 1; \
+	fi
+	@if [ ! -d "$(AOC_DIR)" ]; then \
+		echo "Creation du dossier $(AOC_DIR)"; \
+		mkdir -p "$(AOC_DIR)"; \
 	fi
 	@if [ ! -f "$(COOKIE_FILE)" ]; then \
 		echo "Erreur: fichier $(COOKIE_FILE) manquant (cookie session AoC)"; \
