@@ -12,7 +12,7 @@ the annual Advent calendar of programming challenges created by Eric Wastl.
 | 2025 | 1 to 12 (except 6) | All days except day 6 |
 | 2025 | 1 to 4             | In Progress|
 
-##Repository structure
+## Repository structure
 
 ```
 .
