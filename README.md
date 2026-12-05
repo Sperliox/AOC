@@ -11,7 +11,7 @@ the annual Advent calendar of programming challenges created by Eric Wastl.
 | 2022 | 1 to 4             | Days 1 to 4 |
 | 2024 | 1 to 9             | Days 1 to 9 |
 | 2025 | 1 to 12 (except 6) | All days except day 6 |
-| 2026 | 1 to 4             | In Progress |
+| 2026 | 1 to 5             | In Progress |
 
 ## Repository structure
 
