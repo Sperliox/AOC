@@ -37,3 +37,5 @@ valgrind:
 clean:
 	@rm -rf $(BIN_DIR)
 	@rm -f ../lib/*.o
+	@rm -rf vgcore*
+
