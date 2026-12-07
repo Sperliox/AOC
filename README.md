@@ -8,10 +8,10 @@ the annual Advent calendar of programming challenges created by Eric Wastl.
 |------|--------------------|---------|
 | 2020 | 1 to 19            | Days 1 to 19 |
 | 2021 | 1 to 7             | Days 1 to 7 |
-| 2022 | 1 to 5             | Days 1 to 5 |
-| 2024 | 1 to 9             | Days 1 to 9 |
+| 2022 | 1 to 6             | Days 1 to 6 |
+| 2024 | 1 to 11            | Days 1 to 11 |
 | 2025 | 1 to 12 (except 6) | All days except day 6 |
-| 2026 | 1 to 5             | In Progress |
+| 2026 | 1 to 7             | In Progress |
 
 ## Repository structure
 
@@ -21,8 +21,8 @@ the annual Advent calendar of programming challenges created by Eric Wastl.
 ├── .session                # AoC session cookie (not committed, see .gitignore)
 ├── Advent_of_code_2020/    # Days 1 to 19
 ├── Advent_of_code_2021/    # Days 1 to 7
-├── Advent_of_code_2022/    # Days 1 to 5
-├── Advent_of_code_2024/    # Days 1 to 9
+├── Advent_of_code_2022/    # Days 1 to 6
+├── Advent_of_code_2024/    # Days 1 to 11
 ├── Advent_of_code_2025/    # Days 1 to 12 (except 6)
 ├── Advent_of_code_2026/    # In Progress
 └── lib/                    # My personal libraries
