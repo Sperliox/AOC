@@ -6,8 +6,8 @@
 #include "ldc.h"
 #include "type.h"
 
-void ldc_insere_fin(struct ldc** pl, void *data) {
-    struct ldc* new_maill = malloc(sizeof(struct ldc));
+void ldc_insere_fin(ldc** pl, void *data) {
+    ldc* new_maill = malloc(sizeof(ldc));
     new_maill->data = data;
     if (*pl == NULL) {
         new_maill->prev = new_maill;
@@ -21,13 +21,13 @@ void ldc_insere_fin(struct ldc** pl, void *data) {
     }
 }
 
-void ldc_affiche(struct ldc* l, int type) {
+void ldc_affiche(ldc* l, int type) {
     if (l == NULL) {
         printf("Liste Vide\n");
         return;
     }
 
-    struct ldc* tete = l;
+    ldc* tete = l;
     do {
         affiche(l->data, type);
         printf(" -> ");
@@ -37,11 +37,11 @@ void ldc_affiche(struct ldc* l, int type) {
     printf("END\n");
 }
 
-uint32_t ldc_taille(struct ldc* l) {
+uint32_t ldc_taille(ldc* l) {
     if (l == NULL) {
         return 0;
     }
-    struct ldc* tete = l;
+    ldc* tete = l;
     uint32_t cpt = 1;
     l = l->suiv;
     while (l != tete) {
@@ -51,7 +51,7 @@ uint32_t ldc_taille(struct ldc* l) {
     return cpt;
 }
 
-struct ldc* ldc_recupere_nieme(struct ldc* e, uint32_t n) {
+ldc* ldc_recupere_nieme(ldc* e, uint32_t n) {
     if (e == NULL) {
         return NULL;
     }
@@ -69,7 +69,7 @@ struct ldc* ldc_recupere_nieme(struct ldc* e, uint32_t n) {
     return e;
 }
 
-void ldc_supprime(struct ldc** pl, struct ldc* e) {
+void ldc_supprime(ldc** pl, ldc* e) {
     if (!pl || !*pl || !e) return;
     free(e->data);
     if (e->suiv == e) {
@@ -85,11 +85,11 @@ void ldc_supprime(struct ldc** pl, struct ldc* e) {
     free(e);
 }
 
-void ldc_libere(struct ldc* l) {
+void ldc_libere(ldc* l) {
     if (l == NULL) return;
 
-    struct ldc* courant = l;
-    struct ldc* suivant = NULL;
+    ldc* courant = l;
+    ldc* suivant = NULL;
 
     do {
         suivant = courant->suiv;
@@ -97,7 +97,7 @@ void ldc_libere(struct ldc* l) {
             free(courant->data);
             courant->data = NULL;
         }
-        struct ldc* a_liberer = courant;
+        ldc* a_liberer = courant;
         courant = suivant;
         free(a_liberer);
     } while (courant != l);
