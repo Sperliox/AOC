@@ -20,8 +20,8 @@ void dynamic_array_destroy(DynamicArray* array);
 //Ajoute un eleement a la fin du tableau
 void dynamic_array_push(DynamicArray* array, void* element);
 
-//Affiche le tableau
-void dynamic_array_print(DynamicArray* array);
+//Affiche le tableau et type c'est pour les ldc
+void dynamic_array_print(DynamicArray* array, TypeDonnee type);
 
 //Tri le tableau
 void dynamic_array_sort(DynamicArray* array);

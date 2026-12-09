@@ -68,15 +68,18 @@ void dynamic_array_push(DynamicArray* array, void* element) {
     array->size++;
 }
 
-void dynamic_array_print(DynamicArray* array) {
+void dynamic_array_print(DynamicArray* array, TypeDonnee type) {
     if (!array) {
         printf("Tableau NULL.\n");
         return;
     }
+    if(array->type != TYPE_LDC) {
+        type = array->type;
+    }
     printf("Tableau dynamique (taille: %llu, capacité: %llu) : [", array->size, array->capacity);
     for (size_t i = 0; i < array->size; i++) {
         if (array->type == TYPE_LDC) {
-            ldc_affiche(*(struct ldc**) array->data[i],TYPE_LONG_LONG);
+            ldc_affiche(*(struct ldc**) array->data[i],type);
         }
         affiche(array->data[i], array->type);
         if (i < array->size - 1) {
