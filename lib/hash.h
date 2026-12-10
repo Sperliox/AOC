@@ -2,6 +2,7 @@
 #define HASH_H
 
 #include "type.h"
+#include <stddef.h>
 
 typedef struct {
     void* key;
@@ -11,6 +12,7 @@ typedef struct {
 
 typedef struct {
     int size;
+    size_t key_size;
     int count;
     Elt** items;
     TypeDonnee type_key;
@@ -18,7 +20,7 @@ typedef struct {
 } HashTable;
 
 //Creer un nouvelle ht 
-HashTable* ht_new(TypeDonnee type_key, TypeDonnee type_value);
+HashTable* ht_new(TypeDonnee type_key, TypeDonnee type_value, size_t key_size);
 
 //Ajout un element dans la ht
 int ht_insert(HashTable* ht, void* key, void* value);

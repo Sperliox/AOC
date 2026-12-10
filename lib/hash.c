@@ -1,4 +1,5 @@
 #include "hash.h"
+#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -15,10 +16,16 @@ static size_t ht_data_size(TypeDonnee type) {
     }
 }
 
-static void* ht_copy_data(void* data, TypeDonnee type) {
+static void* ht_copy_data(void* data, TypeDonnee type, size_t size) {
     if (data == NULL) return NULL;
     if (type == TYPE_STRING) return strdup(data);
-    size_t size = ht_data_size(type);
+    if (type == TYPE_DEFAULT) {
+        void* copy = malloc(size);
+        if (copy == NULL) return NULL;
+        memcpy(copy, data, size);
+        return copy;
+    }
+    size = ht_data_size(type);
     if (size == 0) return NULL;
     void* copy = malloc(size);
     if (copy == NULL) return NULL;
@@ -27,9 +34,17 @@ static void* ht_copy_data(void* data, TypeDonnee type) {
 }
 
 
-static uint64_t ht_hash(void* key, TypeDonnee type) {
+static uint64_t ht_hash(void* key, TypeDonnee type, size_t size) {
     uint64_t hash = 14695981039346656037ULL;
     const unsigned char* bytes;
+    if (type == TYPE_DEFAULT) {
+        bytes = key;
+        for (size_t i = 0; i < size; i++) {
+            hash ^= bytes[i];
+            hash *= 1099511628211ULL;
+        }
+        return hash;
+    }   
     if (type == TYPE_STRING) {
         bytes = key;
         while (*bytes) {
@@ -38,7 +53,7 @@ static uint64_t ht_hash(void* key, TypeDonnee type) {
         }
         return hash;
     }
-    size_t size = ht_data_size(type);
+    size = ht_data_size(type);
     double d;
     if (type == TYPE_DOUBLE) {
         d = *(const double*)key;
@@ -55,14 +70,16 @@ static uint64_t ht_hash(void* key, TypeDonnee type) {
 }
 
 int ht_key_equals(HashTable* ht, void* a, void* b) {
+    if (ht->type_key == TYPE_DEFAULT)
+        return memcmp(a, b, ht->key_size) == 0;
     return equals(ht->type_key, a, b);
 }
 
 Elt* ht_new_item(HashTable* ht, void* key, void* value) {
     Elt* item = malloc(sizeof(Elt));
     if (item == NULL) return NULL;
-    item->key = ht_copy_data(key, ht->type_key);
-    item->value = ht_copy_data(value, ht->type_value);
+    item->key = ht_copy_data(key, ht->type_key, ht->key_size);
+    item->value = ht_copy_data(value, ht->type_value, 0);
     item->deleted = 0;
     if (item->key == NULL || item->value == NULL) {
         free(item->key);
@@ -81,7 +98,7 @@ void ht_del_item(Elt* item) {
 }
 
 static int ht_insert_raw(HashTable* ht, Elt* item) {
-    uint64_t hash = ht_hash(item->key, ht->type_key);
+    uint64_t hash = ht_hash(item->key, ht->type_key, ht->key_size);
     int index = (int)(hash % (uint64_t)ht->size);
     for (int i = 0; i < ht->size; i++) {
         int pos = (index + i) % ht->size;
@@ -129,13 +146,14 @@ static int ht_resize(HashTable* ht) {
     return 1;
 }
 
-HashTable* ht_new(TypeDonnee type_key, TypeDonnee type_value) {
+HashTable* ht_new(TypeDonnee type_key, TypeDonnee type_value, size_t key_size) {
     HashTable* ht = malloc(sizeof(HashTable));
     if (ht == NULL) return NULL;
     ht->size = 10;
     ht->count = 0;
     ht->type_key = type_key;
     ht->type_value = type_value;
+    ht->key_size = key_size;
     ht->items = calloc((size_t)ht->size, sizeof(Elt*));
     if (ht->items == NULL) {
         free(ht);
@@ -146,7 +164,7 @@ HashTable* ht_new(TypeDonnee type_key, TypeDonnee type_value) {
 }
 
 int ht_find_index(HashTable* ht, void* key) {
-    uint64_t hash = ht_hash(key, ht->type_key);
+    uint64_t hash = ht_hash(key, ht->type_key, ht->key_size);
     int index = (int)(hash % (uint64_t)ht->size);
     for (int i = 0; i < ht->size; i++) {
         int pos = (index + i) % ht->size;
@@ -164,7 +182,7 @@ int ht_insert(HashTable* ht, void* key, void* value) {
         return 0;
     int existing = ht_find_index(ht, key);
     if (existing != -1) {
-        void* new_value = ht_copy_data(value, ht->type_value);
+        void* new_value = ht_copy_data(value, ht->type_value, 0);
         if (new_value == NULL) return 0;
         free(ht->items[existing]->value);
         ht->items[existing]->value = new_value;
